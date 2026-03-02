@@ -1,0 +1,446 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whisked by Bianx | Artisan Desserts</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+
+    <!-- Loader -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="whisk-spinner">
+                <svg viewBox="0 0 100 100" class="whisk-svg">
+                    <path class="whisk-handle" d="M45 10 L55 10 L55 40 L45 40 Z" fill="currentColor"/>
+                    <path class="whisk-wires" d="M50 40 Q30 60 20 80 M50 40 Q50 65 50 85 M50 40 Q70 60 80 80 M50 40 Q35 70 30 90 M50 40 Q65 70 70 90" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <p class="loading-text">Whisking something sweet...</p>
+        </div>
+    </div>
+
+    <!-- Dark Mode Particles -->
+    <canvas id="particleCanvas" class="particle-canvas"></canvas>
+
+    <!-- Theme Toggle -->
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-text serif-font">Whisked by Bianx</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">Our Story</a>
+                <a href="#menu" class="nav-link">Menu</a>
+                <a href="#reviews" class="nav-link">Reviews</a>
+                <a href="#branches" class="nav-link">Locations</a>
+                <a href="#game" class="nav-link">Win a Voucher</a>
+            </div>
+            <div class="nav-actions">
+                <button id="audioToggle" class="audio-btn">
+                    <div class="audio-waves">
+                        <span></span><span></span><span></span><span></span>
+                    </div>
+                    <span class="audio-text">Ambience</span>
+                </button>
+                <button class="cart-nav-btn" id="cartNavBtn" aria-label="View cart">
+                    <i class="fas fa-shopping-basket"></i>
+                    <span class="cart-nav-count" id="cartNavCount">0</span>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home" class="mobile-link">Home</a>
+        <a href="#about" class="mobile-link">Our Story</a>
+        <a href="#menu" class="mobile-link">Menu</a>
+        <a href="#reviews" class="mobile-link">Reviews</a>
+        <a href="#branches" class="mobile-link">Locations</a>
+        <a href="#game" class="mobile-link">Win a Voucher 🎁</a>
+    </div>
+
+    <!-- Audio — coffee shop lo-fi, free Pixabay track -->
+    <audio id="bgMusic" loop>
+        <source src="5 Minute Countdown Timer  - Cozy Coffee Shop With Fireplace & Music (Jazz).mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- =================== HERO =================== -->
+    <section id="home" class="hero">
+        <div class="hero-bg">
+            <div class="morph-blob blob-1"></div>
+            <div class="morph-blob blob-2"></div>
+            <div class="morph-blob blob-3"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-tag">✨ Artisan Homemade Desserts · Marikina</div>
+                <h1 class="hero-title serif-font">
+                    Made by someone<br>
+                    who actually <span class="highlight">gives a damn.</span>
+                </h1>
+                <p class="hero-subtitle">
+                    No commercial kitchen. No shortcut recipes. Just Bianca, her oven, 
+                    and a stubbornness to make things properly — because you can taste 
+                    the difference between baked with love and baked for volume.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#menu" class="btn-primary">See the Menu</a>
+                    <a href="https://www.instagram.com/jcsnbianca/" target="_blank" class="btn-secondary">
+                        <i class="fab fa-instagram"></i> @jcsnbianca
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="polaroid-stack" id="polaroidStack">
+                    <div class="polaroid active" data-index="0">
+                        <img src="BIANCA.png" alt="Chef Bianca">
+                        <span class="polaroid-caption">That's Bianca ✨</span>
+                    </div>
+                    <div class="polaroid" data-index="1">
+                        <img src="BIANCA_2.png" alt="Bianca baking">
+                        <span class="polaroid-caption">Oven days 🔥</span>
+                    </div>
+                    <div class="polaroid" data-index="2">
+                        <img src="BIANCA_3.png" alt="Bianca decorating">
+                        <span class="polaroid-caption">The finishing touch 🎀</span>
+                    </div>
+                    <div class="polaroid" data-index="3">
+                        <img src="BIANCA_4.png" alt="Whisked by Bianx box">
+                        <span class="polaroid-caption">Packed with love 📦</span>
+                    </div>
+                    <div class="polaroid" data-index="4">
+                        <img src="BIANCA_5.png" alt="Chef Bianca portrait">
+                        <span class="polaroid-caption">Chef mode on 👩‍🍳</span>
+                    </div>
+                    <div class="polaroid-hint">📊 Tap photo for stats</div>
+                </div>
+
+                <div class="stats-panel" id="statsPanel">
+                    <div class="stats-panel-title serif-font">By the Numbers</div>
+                    <div class="stats-panel-grid">
+                        <div class="sp-item" data-count="5000" data-suffix="+">
+                            <span class="sp-icon">🧁</span>
+                            <span class="sp-num">0</span>
+                            <span class="sp-label">Cupcakes Baked</span>
+                        </div>
+                        <div class="sp-item" data-count="2500" data-suffix="+">
+                            <span class="sp-icon">🍪</span>
+                            <span class="sp-num">0</span>
+                            <span class="sp-label">Cookies Sold</span>
+                        </div>
+                        <div class="sp-item" data-count="1500" data-suffix="+">
+                            <span class="sp-icon">🎂</span>
+                            <span class="sp-num">0</span>
+                            <span class="sp-label">Happy Customers</span>
+                        </div>
+                        <div class="sp-item" data-count="3" data-suffix="">
+                            <span class="sp-icon">⭐</span>
+                            <span class="sp-num">0</span>
+                            <span class="sp-label">Years of Baking</span>
+                        </div>
+                        <div class="sp-item" data-count="15" data-suffix="+">
+                            <span class="sp-icon">🏆</span>
+                            <span class="sp-num">0</span>
+                            <span class="sp-label">Signature Recipes</span>
+                        </div>
+                        <div class="sp-item" data-count="2" data-suffix="">
+                            <span class="sp-icon">🏪</span>
+                            <span class="sp-num">0</span>
+                            <span class="sp-label">Locations</span>
+                        </div>
+                    </div>
+                    <button class="stats-close-btn" id="statsCloseBtn">← Back to photos</button>
+                </div>
+
+                <div class="floating-badge badge-1"><span class="badge-icon">👩‍🍳</span><span>Chef Bianca</span></div>
+                <div class="floating-badge badge-2"><span class="badge-icon">🏠</span><span>Home Kitchen</span></div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse"><div class="wheel"></div></div>
+            <span>Scroll to explore</span>
+        </div>
+    </section>
+
+    <!-- =================== ABOUT =================== -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-images">
+                    <div class="about-image-main tilt-card">
+                        <img src="BIANCA_2.png" alt="Chef Bianca baking">
+                        <div class="image-caption">"Every whisk tells a story"</div>
+                    </div>
+                    <div class="about-image-secondary tilt-card">
+                        <img src="BIANCA_4.png" alt="Chef Bianca decorating cake">
+                    </div>
+                </div>
+                <div class="about-content">
+                    <span class="section-tag">Our Story</span>
+                    <h2 class="section-title serif-font">Crafted, Not Churned</h2>
+                    <p class="about-text">
+                        Hi, I'm <strong>Bianca Hernandez Jocson</strong> — and no, this wasn't planned.
+                        What started as late-night baking for family turned into people actually paying for it,
+                        which felt insane at first and now just feels right.
+                    </p>
+                    <p class="about-text">
+                        <em>Whisked by Bianx</em> is a one-woman kitchen built on the idea that
+                        <strong>food made with intention tastes different</strong>. No shortcuts, no mystery ingredients,
+                        no mass production. Just really good desserts made by someone who genuinely cares how they turn out.
+                    </p>
+                    <div class="about-features">
+                        <div class="feature"><i class="fas fa-heart"></i><span>Made with Love</span></div>
+                        <div class="feature"><i class="fas fa-leaf"></i><span>Premium Ingredients</span></div>
+                        <div class="feature"><i class="fas fa-home"></i><span>Home Kitchen Fresh</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================== MENU =================== -->
+    <section id="menu" class="menu">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Our Menu</span>
+                <h2 class="section-title serif-font">Love in Every Layer</h2>
+                <p class="section-subtitle">Everything's handcrafted. Nothing's ordinary.</p>
+            </div>
+            <div class="menu-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="cookies">Cookies</button>
+                <button class="filter-btn" data-filter="cakes">Cakes</button>
+                <button class="filter-btn" data-filter="specials">Specials</button>
+            </div>
+            <div class="menu-grid" id="menuGrid"></div>
+        </div>
+    </section>
+
+    <!-- =================== REVIEWS =================== -->
+    <section id="reviews" class="reviews">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Testimonials</span>
+                <h2 class="section-title serif-font">Where Every Crumb Counts</h2>
+                <p class="section-subtitle">Real orders. Real people. Real feelings.</p>
+            </div>
+        </div>
+        <!-- Full-width infinite ticker — no arrows -->
+        <div class="reviews-ticker-wrap">
+            <div class="reviews-ticker" id="reviewsTicker"></div>
+        </div>
+    </section>
+
+    <!-- =================== CLAW MACHINE =================== -->
+    <section id="game" class="game-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Win a Treat</span>
+                <h2 class="section-title serif-font">The Sweet Claw Machine</h2>
+                <p class="section-subtitle">One grab. Small odds. Big sweetness. You in?</p>
+            </div>
+            <div class="claw-layout">
+                <div class="claw-machine-wrapper">
+                    <canvas id="clawCanvas" width="340" height="480"></canvas>
+                    <div class="claw-controls">
+                        <button class="claw-btn" id="clawDropBtn">
+                            <i class="fas fa-hand-pointer"></i> Drop the Claw!
+                        </button>
+                        <p class="claw-hint">chance to win a discount voucher</p>
+                    </div>
+                    <div class="claw-result" id="clawResult"></div>
+                </div>
+                <div class="winners-board">
+                    <h3 class="serif-font">🏆 Lucky Winners</h3>
+                    <div class="winners-list" id="winnersList"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================== BRANCHES =================== -->
+    <section id="branches" class="branches">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Find Us</span>
+                <h2 class="section-title serif-font">From Our Oven to You</h2>
+                <p class="section-subtitle">Two spots. One same-day obsession with freshness.</p>
+            </div>
+            <div class="branches-grid">
+                <div class="branch-card">
+                    <div class="branch-map">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3860.6!2d121.0978!3d14.6610!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b9!2s580+JP+Rizal+St!5e0!3m2!1sen!2sph!4v1620000000000!5m2!1sen!2sph" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                    <div class="branch-info">
+                        <span class="branch-badge">Main Branch</span>
+                        <h3>JP Rizal Street</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> 580 JP Rizal Street, Concepcion Uno, Marikina City</p>
+                        <a href="https://www.google.com/maps/search/580+JP+Rizal+Street+Concepcion+Uno+Marikina+City" target="_blank" class="branch-link">Get Directions <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="branch-card">
+                    <div class="branch-map">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3860.8235625001!2d121.0956853153472!3d14.659326089772624!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b9e3c3d0a3d1%3A0xef3aa5becb7ae7e3!2sH.%20Bautista%20Elementary%20School!5e0!3m2!1sen!2sph!4v1620000000000!5m2!1sen!2sph" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                    <div class="branch-info">
+                        <span class="branch-badge secondary">Pick-up Point</span>
+                        <h3>H. Bautista Elementary</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Near H. Bautista Elementary School, Marikina</p>
+                        <a href="https://www.google.com/maps/place/H.+Bautista+Elementary+School/data=!4m2!3m1!1s0x0:0xef3aa5becb7ae7e3?sa=X&ved=1t:2428&ictx=111" target="_blank" class="branch-link">Get Directions <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================== FOOTER =================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3 class="serif-font">Whisked by Bianx</h3>
+                    <p>Baked by hand, blessed by love. Serving sweetness from Marikina to your heart.</p>
+                    <div class="social-links">
+                        <a href="https://web.facebook.com/bianca.dempsey.12" target="_blank" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/jcsnbianca/" target="_blank" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="tel:09096060059" class="social-link"><i class="fas fa-phone"></i></a>
+                    </div>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-phone"></i> 0909 606 0059</p>
+                    <p><i class="fas fa-envelope"></i> whiskedbybianx@gmail.com</p>
+                    <p><i class="fas fa-clock"></i> Open Daily: 9AM – 7PM</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="#menu">Menu</a>
+                    <a href="#reviews">Reviews</a>
+                    <a href="#branches">Locations</a>
+                    <a href="#game">Win a Voucher</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Whisked by Bianx. All rights reserved. | Made with 💗 by Bianca Hernandez Jocson</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top (LEFT) -->
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+        <span class="back-to-top-text">Top</span>
+    </button>
+
+    <!-- =================== CART SIDEBAR =================== -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3 class="serif-font">🧺 Your Order</h3>
+            <button class="cart-close-btn" id="cartCloseBtn"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty" id="cartEmpty">
+                <span>🍪</span>
+                <p>Your basket is empty.<br>Go add something sweet!</p>
+            </div>
+        </div>
+        <div class="cart-footer" id="cartFooter">
+            <div class="cart-total">
+                <span>Total</span>
+                <span class="cart-total-amount" id="cartTotalAmount">₱0</span>
+            </div>
+            <button class="cart-checkout-btn" id="cartCheckoutBtn">
+                <i class="fas fa-heart"></i> Place My Order
+            </button>
+        </div>
+    </div>
+
+    <!-- =================== CHECKOUT MODAL =================== -->
+    <div class="checkout-overlay" id="checkoutOverlay">
+        <div class="checkout-modal" id="checkoutModal">
+            <button class="checkout-close" id="checkoutClose"><i class="fas fa-times"></i></button>
+
+            <!-- Step 1 -->
+            <div class="checkout-step" id="checkoutStep1">
+                <div class="checkout-icon">🧁</div>
+                <h3 class="serif-font">Almost there!</h3>
+                <p class="checkout-sub">Tell us your name so Bianca knows who to bake for.</p>
+                <input type="text" id="customerName" class="checkout-input" placeholder="Your name" maxlength="40">
+                <div class="checkout-order-preview" id="checkoutOrderPreview"></div>
+                <button class="checkout-next-btn" id="checkoutNextBtn">Review My Order →</button>
+            </div>
+
+            <!-- Step 2: Receipt -->
+            <div class="checkout-step" id="checkoutStep2">
+                <div class="checkout-receipt" id="checkoutReceipt">
+                    <div class="receipt-header">
+                        <div class="receipt-logo serif-font">Whisked by Bianx 🧁</div>
+                        <div class="receipt-tag">Order Summary</div>
+                    </div>
+                    <div class="receipt-name" id="receiptName"></div>
+                    <div class="receipt-items" id="receiptItems"></div>
+                    <div class="receipt-total" id="receiptTotal"></div>
+                    <div class="receipt-date" id="receiptDate"></div>
+                    <div class="receipt-note">📸 Screenshot this &amp; send it to Bianca's Facebook to confirm your order!</div>
+                </div>
+                <div class="checkout-actions">
+                    <a class="checkout-fb-btn" href="https://web.facebook.com/bianca.dempsey.12" target="_blank">
+                        <i class="fab fa-facebook-messenger"></i> Message Bianca on Facebook
+                    </a>
+                    <button class="checkout-restart-btn" id="checkoutRestartBtn">Start New Order</button>
+                </div>
+                <p class="checkout-tip">💬 Screenshot the receipt above, then tap the button to send it to Bianca directly!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================== CHAT WIDGET =================== -->
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-header">
+            <div class="chat-avatar"><div class="chat-avatar-emoji">🍪</div></div>
+            <div class="chat-info">
+                <h4>Glen</h4>
+                <span>Bianca's Assistant</span>
+            </div>
+            <button class="chat-close" id="chatClose"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                <div class="message-content">Hi there! I'm Glen, Bianca's trusty assistant (and chief cookie taster 🍪). How may I help you today?</div>
+                <span class="message-time">Just now</span>
+            </div>
+        </div>
+        <div class="chat-suggestions" id="chatSuggestions">
+            <button class="suggestion-btn" data-msg="What's your best seller?">Best seller?</button>
+            <button class="suggestion-btn" data-msg="How do I order?">How to order?</button>
+            <button class="suggestion-btn" data-msg="Do you deliver?">Delivery?</button>
+        </div>
+        <div class="chat-input-container">
+            <input type="text" id="chatInput" placeholder="Type your message..." autocomplete="off">
+            <button id="chatSend"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+    <button class="chat-toggle" id="chatToggle">
+        <i class="fas fa-comment-dots"></i>
+        <span class="chat-badge">1</span>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
